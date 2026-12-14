@@ -163,6 +163,7 @@ a { color: inherit; }
 .faq summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--faint); }
 .faq details[open] summary::after { content: '−'; }
 .faq .answer { padding: 0 18px 16px; }
+.faq .answer > * + * { margin-top: 8px; }
 .contact { margin-top: 12px; padding: 20px; border-radius: 16px; background: var(--soft); }
 
 @media (min-width: 960px) {
