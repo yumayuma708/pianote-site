@@ -50,14 +50,12 @@ a { color: inherit; }
 .lead { margin: 18px 0 26px; font-size: 15px; line-height: 2; color: var(--sub); }
 .hero-phone { display: flex; justify-content: center; padding-top: 44px; }
 
-/* スマホの枠 */
-.phone {
-  width: 200px; flex: none; padding: 4.4px; background: #1A1A1F; border-radius: 31.4px;
-  box-shadow: 0 18px 40px rgba(26, 26, 31, .18);
+/* 紹介画像には端末の枠が含まれる */
+.showcase {
+  display: block; width: 100%; height: auto; border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(26, 26, 31, .09);
 }
-.phone img { width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 27px; transform: scale(1.012); }
-.phone-lg { width: 250px; padding: 5.5px; border-radius: 39.25px; }
-.phone-lg img { border-radius: 33.75px; }
+.showcase-main { max-width: 270px; }
 
 /* アプリの中をのぞいてみる（横スクロール） */
 .peek { padding: 56px 0 0; }
@@ -68,7 +66,7 @@ a { color: inherit; }
   -webkit-overflow-scrolling: touch; scrollbar-width: none; outline: none;
 }
 .carousel::-webkit-scrollbar { display: none; }
-.carousel figure { margin: 0; width: 200px; flex: none; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
+.carousel figure { margin: 0; width: min(72vw, 270px); flex: none; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
 .carousel figcaption { display: flex; flex-direction: column; gap: 4px; }
 .carousel figcaption b { font-size: 15px; }
 .carousel figcaption span { font-size: 13px; line-height: 1.8; color: var(--sub); }
@@ -109,15 +107,13 @@ a { color: inherit; }
   .hero h1 { font-size: 52px; }
   .hero .lead { max-width: 440px; margin: 24px 0 32px; font-size: 16px; }
   .hero-phone { padding: 0; }
-  .phone-lg { width: 300px; padding: 6.6px; border-radius: 47px; }
-  .phone-lg img { border-radius: 40.5px; }
+  .showcase-main { width: 300px; max-width: none; }
 
-  /* アプリの中：横スクロールをやめて4列に並べる */
+  /* アプリの中：横スクロールをやめて3列に並べる */
   .peek { padding-top: 96px; }
   .peek h2 { margin: 0 0 28px; font-size: 26px; }
-  .carousel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; overflow: visible; padding: 4px 0 24px; }
+  .carousel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; overflow: visible; padding: 4px 0 24px; }
   .carousel figure { width: auto; }
-  .carousel .phone { width: 100%; }
 
   .calm { margin: 56px auto 0; max-width: 720px; text-align: center; padding: 40px; }
   .calm h2 { font-size: 22px; }
